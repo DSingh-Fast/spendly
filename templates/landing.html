@@ -19,6 +19,9 @@
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
             <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <button class="btn-how" id="how-it-works-btn">
+                <span class="btn-how-play">▶</span> See how it works
+            </button>
         </div>
     </div>
     <div class="hero-visual">
@@ -89,4 +92,52 @@
     </div>
 </section>
 
+<!-- YouTube modal -->
+<div class="modal-overlay" id="how-modal" role="dialog" aria-modal="true" aria-label="How it works video">
+    <div class="modal-box">
+        <button class="modal-close" id="how-modal-close" aria-label="Close video">&times;</button>
+        <div class="modal-video-wrap">
+            <iframe id="how-modal-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var btn = document.getElementById('how-it-works-btn');
+    var modal = document.getElementById('how-modal');
+    var closeBtn = document.getElementById('how-modal-close');
+    var iframe = document.getElementById('how-modal-iframe');
+    var videoSrc = iframe.dataset.src;
+
+    function openModal() {
+        iframe.src = videoSrc;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        iframe.src = '';
+        document.body.style.overflow = '';
+    }
+
+    btn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+}());
+</script>
 {% endblock %}
