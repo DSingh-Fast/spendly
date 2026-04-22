@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" add .)"
+      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" add .)",
+      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" commit -m \"initial commit\")",
+      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" remote add origin https://github.com/DSingh-Fast/spendly.git)",
+      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" push -u origin main)",
+      "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" branch -m master main)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   }
 }
