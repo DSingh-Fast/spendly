@@ -7,7 +7,9 @@
       "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" push -u origin main)",
       "Bash(git -C \"c:/Users/deep8893/Downloads/expense-tracker/expense-tracker\" branch -m master main)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git -C /c/Users/deep8893/Downloads/expense-tracker/expense-tracker add CLAUDE.md)",
+      "Bash(git -C /c/Users/deep8893/Downloads/expense-tracker/expense-tracker commit -m ' *)"
     ]
   }
 }
